@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Portfolio</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/admin.js" defer></script>
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h1>Portfolio Admin</h1>
+        <a href="change-password.html">
+    Change Password
+</a>
+        <button id="logoutButton" type="button">Logout</button>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="welcome-section">
+            <h2>Contact Messages</h2>
+            <p>Messages submitted by visitors through your portfolio.</p>
+        </section>
+        <!-- DASHBOARD STATISTICS -->
+<section class="stats-container">
+
+    <div class="stat-card">
+        <h3>Total Messages</h3>
+        <p id="totalMessages">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Today's Messages</h3>
+        <p id="todayMessages">0</p>
+    </div>
+
+</section>
+
+        <p id="dashboardStatus" role="status" aria-live="polite">
+            Loading messages...
+        </p>
+        <div class="search-container">
+    <input
+        type="search"
+        id="messageSearch"
+        placeholder="Search by name, email, or subject..."
+        aria-label="Search contact messages"
+    >
+</div>
+
+<button id="exportMessages" class="export-button">
+    Export Messages (CSV)
+</button>
+
+
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="messagesTable">
+                </tbody>
+            </table>
+        </div>
+        <!-- PAGINATION -->
+<div class="pagination">
+    <button id="previousPage" disabled>Previous</button>
+    <span id="pageInfo">Page 1 of 1</span>
+    <button id="nextPage" disabled>Next</button>
+</div>
+
+<!-- MESSAGE DETAILS MODAL -->
+<div id="messageModal" class="modal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Message Details</h2>
+            <button id="closeModal" class="close-button">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <p><strong>Message ID:</strong> <span id="modalId"></span></p>
+            <p><strong>Name:</strong> <span id="modalName"></span></p>
+            <p><strong>Email:</strong> <span id="modalEmail"></span></p>
+            <p><strong>Subject:</strong> <span id="modalSubject"></span></p>
+            <p><strong>Date:</strong> <span id="modalDate"></span></p>
+
+            <div class="message-content">
+                <h3>Message</h3>
+                <p id="modalMessage"></p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+    </main>
+
+</body>
+</html>

@@ -1,46 +1,139 @@
 
-/* =========================
-   PORTFOLIO JAVASCRIPT
-========================= */
+/* =========================================
+   ABEBE'S PERSONAL PORTFOLIO
+========================================= */
 
 console.log("Abebe's Portfolio Loaded Successfully!");
 
+/* =========================================
+   1. MOBILE NAVIGATION
+========================================= */
 
-/* =========================
-   CONTACT FORM VALIDATION
-========================= */
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
 
-const contactForm = document.getElementById("contactForm");
+if (menuToggle && navMenu) {
 
-const formStatus = document.getElementById("form-status");
+    // Open and close mobile menu
+    menuToggle.addEventListener("click", function () {
 
-if (contactForm) {
+        const isOpen = navMenu.classList.toggle("active");
 
-    contactForm.addEventListener("submit", function(event) {
+        menuToggle.setAttribute("aria-expanded", isOpen);
 
-        event.preventDefault();
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
 
-        const name = document.getElementById("name").value.trim();
+    });
 
-        const email = document.getElementById("email").value.trim();
+    // Close menu when clicking a navigation link
+    navMenu.querySelectorAll("a").forEach(function (link) {
 
-        const subject = document.getElementById("subject").value.trim();
+        link.addEventListener("click", function () {
 
-        const message = document.getElementById("message").value.trim();
+            closeMenu();
 
-        if (!name || !email || !subject || !message) {
+        });
 
-            formStatus.textContent =
-                "Please fill in all fields.";
+    });
 
-            return;
+    // Close menu using Escape key
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closeMenu();
+
         }
 
-        formStatus.textContent =
-            "Your message is ready. Please connect an email service to send it.";
+    });
 
-        contactForm.reset();
+    // Reusable close menu function
+    function closeMenu() {
+
+        navMenu.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute(
+            "aria-label",
+            "Open navigation menu"
+        );
+
+    }
+
+    // Close mobile menu when returning to desktop
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 768) {
+
+            closeMenu();
+
+        }
 
     });
 
 }
+
+
+/* =========================================
+   2. CONTACT FORM VALIDATION
+========================================= */
+
+
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const status = document.getElementById("form-status");
+        const submitButton = contactForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        const formData = {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            subject: document.getElementById("subject").value,
+            message: document.getElementById("message").value
+        };
+
+        status.textContent = "Sending message...";
+        submitButton.disabled = true;
+
+        try {
+            const response = await fetch(
+                "http://127.0.0.1:5000/api/contact",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(formData)
+                }
+            );
+
+            const result = await response.json();
+
+            status.textContent = result.message;
+
+            if (response.ok && result.success) {
+                contactForm.reset();
+            }
+
+        } catch (error) {
+            console.error("Submission error:", error);
+
+            status.textContent =
+                "Could not connect to the server.";
+
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+}
+

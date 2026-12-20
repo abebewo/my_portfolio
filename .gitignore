@@ -1,0 +1,19 @@
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Node.js dependencies
+node_modules/
+**/node_modules/
+
+# Python files
+venv/
+**/venv/
+__pycache__/
+*.pyc
+
+# System files
+.DS_Store
+Thumbs.db

@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>about Me</title>
     <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/script.js" defer></script>
 </head>
 <body>
   
@@ -12,11 +13,18 @@
     <header class="header">
         <nav class="navbar container">
 
-            
+              <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
-              <ul class="nav-menu">
-                <li><a href="../index.html" class="active">Home</a></li>
-                <li><a href="about.html">About</a></li>
+             <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html" >Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
                 <li><a href="skills.html">Skills</a></li>
                 <li><a href="education.html">Education</a></li>
                 <li><a href="project.html">Projects</a></li>
@@ -101,7 +109,7 @@
 
                     <div>
                         <strong>Location:</strong>
-                        <span>Bahir Dar,Ethiopia</span>
+                        <span>Bahir Dar, Ethiopia</span>
                     </div>
 
                 </div>
