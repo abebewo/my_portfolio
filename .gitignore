@@ -1,19 +1,16 @@
-# Environment files
-.env
-.env.*
-**/.env
-**/.env.*
 
-# Node.js dependencies
-node_modules/
-**/node_modules/
+# Backend dependencies
+backend/node_modules/
 
-# Python files
-venv/
-**/venv/
-__pycache__/
-*.pyc
+# Environment variables and secrets
+backend/.env
 
-# System files
+# Logs
+*.log
+
+# Operating system files
 .DS_Store
 Thumbs.db
+
+# Temporary files
+*.tmp
