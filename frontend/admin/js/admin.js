@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/admin";
+const API_URL = "https://my-portfolio-gxx2.onrender.com/api/admin";
 
 // ===================================
 // ADMIN LOGIN
